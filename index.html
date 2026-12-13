@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M50 18 L78 30 V52 C78 69 66 82 50 88 C34 82 22 69 22 52 V30 Z' fill='%2310b981'/%3E%3Cpath d='M38 52 L46 60 L64 42' stroke='%230f172a' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>Ironclad — Daily Discipline</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div>
+        <h1 class="brand">IRONCLAD</h1>
+        <p id="todayDateLabel" class="subtitle"></p>
+      </div>
+      <div class="hud-pills">
+        <div class="pill streak-pill" title="Current Streak">
+          <span>🔥</span>
+          <span id="headerStreak">0</span>
+        </div>
+        <div class="pill shield-pill" title="Earned Shields (Max 2)">
+          <span>🛡️</span>
+          <span id="headerShields">0</span>
+        </div>
+        <div class="pill points-pill" title="Available Points">
+          <span>⚡</span>
+          <span id="headerPoints">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- TAB 1: TODAY -->
+      <section id="tab-today" class="tab-view active">
+        <div id="todayBanner" class="status-card"></div>
+
+        <!-- Morning Setup Section -->
+        <div id="morningBuilder" class="card">
+          <div class="card-header">
+            <h2>Morning Lock-In</h2>
+            <span class="badge">Step 1: Set Contract</span>
+          </div>
+          <p class="hint">Pick 3–5 targets for today. Once locked, they cannot be deleted.</p>
+
+          <form id="addTaskForm" class="task-form">
+            <input type="text" id="taskInput" placeholder="e.g., Study 2 hrs, No oily food..." maxlength="60" required />
+            <div class="form-row">
+              <select id="taskWeight">
+                <option value="10">Light (+10 pts)</option>
+                <option value="20" selected>Medium (+20 pts)</option>
+                <option value="35">Heavy (+35 pts)</option>
+              </select>
+              <button type="submit" class="btn btn-secondary">+ Add</button>
+            </div>
+          </form>
+
+          <div class="quick-templates">
+            <span class="mini-label">Quick Add from Standards:</span>
+            <div id="quickTemplateChips" class="chip-row"></div>
+          </div>
+
+          <ul id="draftTaskList" class="task-list"></ul>
+
+          <button id="lockContractBtn" class="btn btn-primary btn-full" disabled>
+            🔒 Lock Today's Targets
+          </button>
+        </div>
+
+        <!-- Active / Night Audit Section -->
+        <div id="activeContractCard" class="card hidden">
+          <div class="card-header">
+            <h2 id="contractTitle">Locked Contract</h2>
+            <span id="liveScoreBadge" class="badge badge-accent">0 / 0 pts</span>
+          </div>
+          <p id="contractHint" class="hint">Update each target honestly at the end of your day.</p>
+
+          <ul id="lockedTaskList" class="task-list"></ul>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Completion Score</span>
+              <span id="completionPctText">0% (Need 80% for streak)</span>
+            </div>
+            <div class="progress-bar">
+              <div id="completionFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button id="finalizeDayBtn" class="btn btn-gold btn-full">
+            ✅ Complete Night Audit
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: STATS -->
+      <section id="tab-stats" class="tab-view">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-val" id="statCurrentStreak">0</span>
+            <span class="stat-lbl">Current Streak</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statBestStreak">0</span>
+            <span class="stat-lbl">Best Streak</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statGoldDays">0</span>
+            <span class="stat-lbl">Gold Days (100%)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statTotalEarned">0</span>
+            <span class="stat-lbl">Lifetime Points</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>30-Day Discipline Grid</h2>
+            <span class="badge">Shield Progress: <b id="shieldProgressText">0/7</b></span>
+          </div>
+          <div id="heatmapGrid" class="heatmap-grid"></div>
+          <div class="legend">
+            <span><i class="dot gold"></i>Gold (100%)</span>
+            <span><i class="dot silver"></i>Silver (80%+)</span>
+            <span><i class="dot shield"></i>Shielded</span>
+            <span><i class="dot miss"></i>Missed</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Weakness Radar (Failure Tags)</h2>
+          </div>
+          <div id="failureStatsList" class="failure-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VAULT -->
+      <section id="tab-vault" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <h2>Reward Shop</h2>
+            <span class="badge badge-accent">Balance: <b id="vaultBalance">0</b> pts</span>
+          </div>
+          <p class="hint">Redeem discipline points for guilt-free breaks and treats.</p>
+          <form id="addRewardForm" class="task-form">
+            <input type="text" id="rewardTitleInput" placeholder="e.g., Cheat meal / 2hr Gaming" maxlength="45" required />
+            <div class="form-row">
+              <input type="number" id="rewardCostInput" placeholder="Cost (pts)" min="20" max="5000" value="150" required />
+              <button type="submit" class="btn btn-secondary">+ Add Reward</button>
+            </div>
+          </form>
+          <ul id="rewardList" class="task-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>My Daily Standards (Templates)</h2>
+          </div>
+          <form id="addTemplateForm" class="task-form">
+            <input type="text" id="templateTitleInput" placeholder="e.g., No oily food, 30m Exercise" maxlength="50" required />
+            <div class="form-row">
+              <select id="templateWeightInput">
+                <option value="10">Light (+10)</option>
+                <option value="20" selected>Medium (+20)</option>
+                <option value="35">Heavy (+35)</option>
+              </select>
+              <button type="submit" class="btn btn-secondary">+ Save</button>
+            </div>
+          </form>
+          <ul id="templateList" class="task-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Data Backup</h2>
+          </div>
+          <div class="form-row">
+            <button id="exportDataBtn" class="btn btn-secondary">⬇️ Export JSON</button>
+            <label class="btn btn-secondary file-label">
+              ⬆️ Import JSON
+              <input type="file" id="importDataInput" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="today">
+        <span>⚔️</span>
+        <span>Today</span>
+      </button>
+      <button class="nav-btn" data-tab="stats">
+        <span>📊</span>
+        <span>Stats</span>
+      </button>
+      <button class="nav-btn" data-tab="vault">
+        <span>🏆</span>
+        <span>Vault</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Failure Tag Modal -->
+  <div id="failModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Why did this slip?</h3>
+      <p class="hint">Tagging the reason helps spot your weak hours.</p>
+      <div class="tag-grid">
+        <button class="tag-btn" data-reason="Lazy / Procrastinated">😴 Lazy / Procrastinated</button>
+        <button class="tag-btn" data-reason="Distracted (Phone/Social)">📱 Distracted</button>
+        <button class="tag-btn" data-reason="Cravings / Environment">🍔 Cravings / Social</button>
+        <button class="tag-btn" data-reason="Tired / Low Energy">🔋 Tired / Low Energy</button>
+        <button class="tag-btn" data-reason="Unexpected Busy Schedule">⏳ Unexpected Work</button>
+      </div>
+      <button id="closeFailModalBtn" class="btn btn-secondary btn-full">Cancel</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
