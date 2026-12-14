@@ -1,6 +1,6 @@
 {
-  "name": "Ironclad — Daily Discipline",
-  "short_name": "Ironclad",
+  "name": "VoW — Daily Discipline",
+  "short_name": "VoW",
   "description": "Offline daily discipline contract, streak tracker, and reward vault.",
   "start_url": "./index.html",
   "scope": "./",
