@@ -1,4 +1,4 @@
-const CACHE_NAME = "ironclad-pwa-v1";
+const CACHE_NAME = "VoW-pwa-v1";
 const ASSETS = [
   "./",
   "./index.html",
